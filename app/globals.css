@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-cream text-navy antialiased;
+  background-image: radial-gradient(circle at 0% 0%, rgba(30, 122, 98, 0.07), transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(233, 162, 59, 0.09), transparent 35%);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 3px solid #1E7A62;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes ya-logo-in {
+  0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes ya-word-in {
+  from { opacity: 0; transform: translateY(12px); letter-spacing: 0.2em; }
+  to { opacity: 1; transform: none; letter-spacing: -0.02em; }
+}
+@keyframes ya-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.ya-logo { animation: ya-logo-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ya-word { animation: ya-word-in 700ms 400ms ease-out both; }
+.ya-bar { transform-origin: left; animation: ya-bar 1300ms 300ms ease-in-out both; }

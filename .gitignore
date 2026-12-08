@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+deploy/
+*.zip
+*.tsbuildinfo
+next-env.d.ts
+server/api/config.php
+server/api/uploads/*
+!server/api/uploads/.gitkeep
+!server/api/uploads/.htaccess
+*.keystore
+signing-key-info.txt
+.env*
